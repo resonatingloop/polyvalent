@@ -233,6 +233,7 @@ operator path and rollback boundary.
 | `specs/003-network-ignition.md` | planning | accepted | active seven-property `seed-v6` and `reference-v6` transition |
 | `specs/004-ledger-reentry.md` | planning | implemented; owner review pending | non-mutating orientation, exact recipe identity, and durable ledger re-entry |
 | `specs/005-private-relational-foundation.md` | planning | implemented locally; owner review pending | private authored direct relations, constellations, and the multi-object native room |
+| `specs/006-cabinet-language-and-proportion.md` | planning | retired | completed private-desktop language and active-object title refinement |
 
 when documents disagree, identify which document owns the disputed fact rather
 than applying filename precedence.

@@ -44,19 +44,28 @@ public sealed class MainWindowViewModelTests
 
             Assert.Equal("154", viewModel.SelectedInteger);
             Assert.Equal(17, viewModel.Claims.Count);
-            Assert.Contains("record 154 open", viewModel.StatusMessage, StringComparison.Ordinal);
+            Assert.Contains("number 154 open", viewModel.StatusMessage, StringComparison.Ordinal);
 
             viewModel.DraftPropertySlug = PropertySlugs.Prime;
             viewModel.DraftPrivateNotes = "first draft note";
             await viewModel.CreateClaimDraftCommand.ExecuteAsync(null);
             viewModel.SelectedClaim = viewModel.Claims.Single(claim => claim.RevisionStatus == "draft");
             await viewModel.LoadSelectedClaimDraftCommand.ExecuteAsync(null);
+            viewModel.DraftPropertySlug = PropertySlugs.Triangular;
+            await viewModel.SaveSelectedClaimDraftCommand.ExecuteAsync(null);
+            Assert.Equal(
+                "not completed · this draft cannot switch properties. create a new draft for the other property.",
+                viewModel.StatusMessage);
+            viewModel.DraftPropertySlug = PropertySlugs.Prime;
             viewModel.DraftPrivateNotes = "edited draft note";
             await viewModel.SaveSelectedClaimDraftCommand.ExecuteAsync(null);
 
             Assert.Contains(viewModel.Claims, claim =>
                 claim.RevisionStatus == "draft"
                 && claim.PrivateNotes == "edited draft note");
+            Assert.Equal(
+                "property draft saved. accepted evidence and publication are unchanged.",
+                viewModel.StatusMessage);
 
             viewModel.ProfileSlug = "desktop-draft";
             viewModel.ProfileTitle = "first title";
@@ -68,6 +77,9 @@ public sealed class MainWindowViewModelTests
             await viewModel.SaveSelectedProfileDraftCommand.ExecuteAsync(null);
 
             Assert.Equal("edited body", viewModel.ProfileEntries.Single().Body);
+            Assert.Equal(
+                "profile draft saved. accepted content and publication are unchanged.",
+                viewModel.StatusMessage);
             Assert.Equal(
                 "non-current or authored ledger · automatic reseeding disabled",
                 viewModel.LedgerOrientationLabel);
@@ -113,7 +125,7 @@ public sealed class MainWindowViewModelTests
             await viewModel.TrailBackCommand.ExecuteAsync(null);
             Assert.True(viewModel.IsIntegerActive);
             Assert.Equal("153", viewModel.SelectedInteger);
-            Assert.Contains("no relation was created", viewModel.StatusMessage, StringComparison.Ordinal);
+            Assert.Contains("no research data changed", viewModel.StatusMessage, StringComparison.Ordinal);
 
             await viewModel.TrailForwardCommand.ExecuteAsync(null);
             Assert.True(viewModel.IsDirectRelationActive);
@@ -121,9 +133,13 @@ public sealed class MainWindowViewModelTests
 
             await viewModel.AcceptActiveDirectRelationCommand.ExecuteAsync(null);
             Assert.True(viewModel.IsActiveDirectRelationAccepted);
+            Assert.Equal("connection accepted and locked. it is still private.", viewModel.StatusMessage);
             await viewModel.PrepareActiveDirectRelationRevisionCommand.ExecuteAsync(null);
             Assert.True(viewModel.IsActiveDirectRelationDraft);
             Assert.Equal(2, viewModel.ActiveDirectRelation?.Revision);
+            Assert.Equal(
+                "new revision draft created. the accepted connection is unchanged.",
+                viewModel.StatusMessage);
 
             await viewModel.OpenSelectedDirectRelationParticipantCommand.ExecuteAsync(null);
             Assert.True(viewModel.IsIntegerActive);
@@ -146,6 +162,7 @@ public sealed class MainWindowViewModelTests
             viewModel.ConstellationMembers = "137 | threshold | opens the room\n173 | return | closes the room";
             await viewModel.CreateConstellationDraftCommand.ExecuteAsync(null);
             Assert.True(viewModel.IsConstellationActive);
+            Assert.Contains("no pairwise connections were created", viewModel.StatusMessage, StringComparison.Ordinal);
             await viewModel.OpenSelectedConstellationMemberCommand.ExecuteAsync(null);
             Assert.True(viewModel.IsIntegerActive);
             Assert.Equal("137", viewModel.SelectedInteger);

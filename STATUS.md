@@ -2,11 +2,53 @@
 
 > **continuity role:** operational checkpoint
 > **status:** current
-> **last verified:** 2026-11-17
+> **last verified:** 2026-12-01
 > **owns:** verified current state, active work, known gaps, and next useful action
 > **update when:** a meaningful stopping point changes any of those facts
 
 ## Verified checkpoint
+
+the cabinet-language-and-proportion slice is implemented locally and retired:
+
+- the private avalonia cabinet now leads with task language such as
+  `connections`, `why this holds`, `revise this`, `accept + lock`, and `stage
+  for next release`, while exact terms remain in bound data, secondary
+  metadata, and accessible help;
+- lifecycle confirmations distinguish saving, locking, staging without
+  publishing, withdrawing with recorded history, revising without changing the
+  accepted version, holding without research mutation, and visit-trail
+  navigation without research mutation;
+- changed relation, constellation, profile, source, and property prompts expose
+  readable automation names; stable slugs, participant roles, and epistemic
+  registers remain available as accessible help;
+- the active title remains `58` pixels and no longer forces a `60`-pixel line
+  box. no column, panel, theme, or global type geometry changed;
+- exact old-head/new-head direct-surface comparisons used the same fictional
+  ledger and active integer `343` at `1240×764`, the declared `1060×700`
+  minimum, and `150%` avalonia scale at `1590×1050`. the old direct surface did
+  not reproduce the clipping seen in the owner's actual-desktop screenshot;
+  the new surface remained unclipped in all three matched states;
+- focused tests now cover property-id recovery copy, save boundaries,
+  connection lock/private confirmation, explicit revision-draft confirmation,
+  traversal non-mutation, and constellation non-pairwise behavior.
+
+the implementation and automated proof did not open, copy, inspect, back up,
+or migrate an owner ledger. no schema, domain, persistence, public web,
+publication, dependency, or deployment behavior changed. no commit, push,
+provider call, artifact promotion, publication, or deployment was performed.
+keyboard-only tactile traversal remains distinct unclaimed manual proof. on
+2026-12-01 the owner reviewed the actual desktop, reported that the interface
+looked materially better, kept the title adjustment, and explicitly retired
+spec 006.
+
+the project-owned complete local check passed on 2026-12-01 with `118` .net
+tests, `38` web tests, zero build warnings or errors, successful formatting,
+the unchanged public artifact digest, clean source and built-output privacy
+boundaries, a successful production web build, and a documentation continuity
+check with zero errors and zero warnings.
+
+the earlier accepted private-relational-foundation checkpoint remains valid
+beneath this presentation-only slice:
 
 the accepted private-relational-foundation slice is implemented locally and
 awaits owner-visible native review:
@@ -77,7 +119,7 @@ the tracked public artifact was reproduced by two independent fresh bootstrap
 runs. both produced `2000` ledger integers and byte-for-byte identical release
 bytes. neither run used networking, an existing ledger, or deployment.
 
-the project-owned complete local check passed on 2026-11-17:
+the previous project-owned complete local check passed on 2026-11-17:
 
 ```text
 ./scripts/check.sh
@@ -188,21 +230,22 @@ substitute for that review.
 - accepted, implemented-locally spec: `specs/005-private-relational-foundation.md`
   governs private authored direct relations, constellations, and the
   multi-object native room;
+- retired spec: `specs/006-cabinet-language-and-proportion.md` records the
+  completed plain-language and active-title refinement of the private desktop;
 - implementation: complete locally against domain, populated disposable
   migration/restore, persistence, publication-silence, application,
   view-model, rendered native, full repository, and reconciled diff-adversary
   proof;
 - live site: still `reference-v5`;
-- blockers: none for local proof; owner-visible native comfort remains distinct
-  from automated acceptance and both specs remain unretired until their manual
-  review boundary is satisfied.
+- blockers: none for local proof; spec 005's owner-visible native comfort
+  boundary remains distinct and unretired.
 
 ## Next useful action
 
-render and exercise the three active-object states against a disposable
-fixture, reconcile the fresh diff adversary, and then present the native room
-for owner-visible comfort review. do not point `init` or the desktop at an owner
-ledger as part of this implementation close.
+scope the next calibration slice as a series of bounded tweaks. keep
+data-focused changes tied to corpus and epistemic proof, and keep presentation
+tweaks tied to rendered behavior, even when they travel in one review series.
+do not let either category silently broaden the other's authority.
 
 ## Re-entry notes
 

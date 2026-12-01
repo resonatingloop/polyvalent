@@ -270,7 +270,7 @@ public sealed partial class MainWindowViewModel : ObservableObject
         DraftPrivateNotes = string.Empty;
         DraftWitnessExpression = string.Empty;
         await OpenCoreAsync();
-        StatusMessage = "private claim draft created; it changes neither coverage nor publication.";
+        StatusMessage = "property draft created. it is private and does not change coverage or publication.";
     });
 
     [RelayCommand]
@@ -281,7 +281,7 @@ public sealed partial class MainWindowViewModel : ObservableObject
         DraftQualifierJson = claim.QualifierJson;
         DraftWitnessExpression = ReadFriedmanExpression(claim.Witness);
         DraftPrivateNotes = claim.PrivateNotes ?? string.Empty;
-        StatusMessage = "selected manual claim draft loaded into the authoring bench.";
+        StatusMessage = "selected property draft loaded for editing.";
         return Task.CompletedTask;
     });
 
@@ -291,7 +291,7 @@ public sealed partial class MainWindowViewModel : ObservableObject
         var claim = RequireSelectedClaimDraft();
         if (!string.Equals(claim.PropertySlug, DraftPropertySlug, StringComparison.Ordinal))
         {
-            throw new InvalidOperationException("a claim draft cannot change property identity; create another draft instead.");
+            throw new InvalidOperationException("this draft cannot switch properties. create a new draft for the other property.");
         }
 
         var witness = BuildWitness(CurrentInteger(), claim.PropertySlug, DraftQualifierJson, DraftWitnessExpression);
@@ -301,7 +301,7 @@ public sealed partial class MainWindowViewModel : ObservableObject
             witness,
             EmptyToNull(DraftPrivateNotes));
         await OpenCoreAsync();
-        StatusMessage = "manual claim draft updated in place; accepted evidence and publication remain unchanged.";
+        StatusMessage = "property draft saved. accepted evidence and publication are unchanged.";
     });
 
     [RelayCommand]
@@ -310,7 +310,7 @@ public sealed partial class MainWindowViewModel : ObservableObject
         var claim = RequireSelectedClaim();
         await _research.AcceptClaimAsync(claim.RevisionId);
         await OpenCoreAsync();
-        StatusMessage = "claim accepted and frozen; publication remains unchanged.";
+        StatusMessage = "property accepted and locked. it is still private.";
     });
 
     [RelayCommand]
@@ -319,7 +319,7 @@ public sealed partial class MainWindowViewModel : ObservableObject
         var claim = RequireSelectedClaim();
         await _research.WithdrawClaimAsync(claim.RevisionId);
         await OpenCoreAsync();
-        StatusMessage = "draft withdrawn; its lineage remains in the ledger.";
+        StatusMessage = "draft withdrawn. its history is still recorded.";
     });
 
     [RelayCommand]
@@ -328,7 +328,7 @@ public sealed partial class MainWindowViewModel : ObservableObject
         var claim = RequireSelectedClaim();
         await _research.StageClaimAsync(claim.RevisionId);
         await OpenCoreAsync();
-        StatusMessage = "exact accepted claim staged; no release was generated.";
+        StatusMessage = "staged for the next release. nothing was published.";
     });
 
     [RelayCommand]
@@ -342,7 +342,7 @@ public sealed partial class MainWindowViewModel : ObservableObject
             EmptyToNull(SourceLicense)));
         CitationSourceId = id.ToString();
         await RefreshOrientationAsync();
-        StatusMessage = $"source {id} created; its id is loaded into the citation bench.";
+        StatusMessage = $"source {id} created and ready to attach.";
     });
 
     [RelayCommand]
@@ -357,7 +357,7 @@ public sealed partial class MainWindowViewModel : ObservableObject
             EmptyToNull(CitationLocator),
             CitationPublicSafe);
         await OpenCoreAsync();
-        StatusMessage = "citation attached to the exact claim revision.";
+        StatusMessage = "source attached to this property version.";
     });
 
     [RelayCommand]
@@ -374,7 +374,7 @@ public sealed partial class MainWindowViewModel : ObservableObject
             ProfileSupersedesRevisionId));
         ProfileSupersedesRevisionId = null;
         await OpenCoreAsync();
-        StatusMessage = "private profile draft created; it produces no graph edge.";
+        StatusMessage = "profile draft created. it is private and creates no connection.";
     });
 
     [RelayCommand]
@@ -383,7 +383,7 @@ public sealed partial class MainWindowViewModel : ObservableObject
         var profile = RequireSelectedProfileDraft();
         LoadProfileBench(profile);
         ProfileSupersedesRevisionId = null;
-        StatusMessage = "selected profile draft loaded into the authoring bench.";
+        StatusMessage = "selected profile draft loaded for editing.";
         return Task.CompletedTask;
     });
 
@@ -393,7 +393,7 @@ public sealed partial class MainWindowViewModel : ObservableObject
         var profile = RequireSelectedProfileDraft();
         if (!string.Equals(profile.Slug, ProfileSlug, StringComparison.Ordinal))
         {
-            throw new InvalidOperationException("a profile draft cannot change entry identity; create another entry instead.");
+            throw new InvalidOperationException("this draft cannot switch profile ids. create a new profile for the other id.");
         }
 
         await _research.UpdateProfileDraftAsync(
@@ -404,7 +404,7 @@ public sealed partial class MainWindowViewModel : ObservableObject
             ProfileBody,
             EmptyToNull(ProfilePrivateNotes));
         await OpenCoreAsync();
-        StatusMessage = "profile draft updated in place; accepted content and publication remain unchanged.";
+        StatusMessage = "profile draft saved. accepted content and publication are unchanged.";
     });
 
     [RelayCommand]
@@ -412,10 +412,10 @@ public sealed partial class MainWindowViewModel : ObservableObject
     {
         var profile = SelectedProfile is { Status: "accepted" } accepted
             ? accepted
-            : throw new InvalidOperationException("select an accepted profile revision to prepare a correction.");
+            : throw new InvalidOperationException("select an accepted profile before revising it.");
         LoadProfileBench(profile);
         ProfileSupersedesRevisionId = profile.RevisionId;
-        StatusMessage = "profile content copied into a new draft; the accepted revision is untouched.";
+        StatusMessage = "new revision draft created. the accepted version is unchanged.";
         return Task.CompletedTask;
     });
 
@@ -441,7 +441,7 @@ public sealed partial class MainWindowViewModel : ObservableObject
             EmptyToNull(CitationLocator),
             CitationPublicSafe);
         await OpenCoreAsync();
-        StatusMessage = "citation attached to the exact profile revision.";
+        StatusMessage = "source attached to this profile version.";
     });
 
     [RelayCommand]
@@ -450,7 +450,7 @@ public sealed partial class MainWindowViewModel : ObservableObject
         var profile = RequireSelectedProfile();
         await _research.AcceptProfileAsync(profile.RevisionId);
         await OpenCoreAsync();
-        StatusMessage = "profile entry accepted and frozen; it remains private until staged and released.";
+        StatusMessage = "profile accepted and locked. it is still private.";
     });
 
     [RelayCommand]
@@ -468,14 +468,14 @@ public sealed partial class MainWindowViewModel : ObservableObject
         var profile = RequireSelectedProfile();
         await _research.StageProfileAsync(profile.RevisionId);
         await OpenCoreAsync();
-        StatusMessage = "exact accepted profile revision staged; no release was generated.";
+        StatusMessage = "staged for the next release. nothing was published.";
     });
 
     [RelayCommand]
     private Task OpenSelectedDirectRelationAsync() => GuardAsync(async () =>
     {
         var selected = SelectedDirectRelation
-            ?? throw new InvalidOperationException("select a direct relation first.");
+            ?? throw new InvalidOperationException("select a connection first.");
         await OpenDirectRelationCoreAsync(selected.Slug, recordVisit: true);
     });
 
@@ -491,7 +491,7 @@ public sealed partial class MainWindowViewModel : ObservableObject
     private Task OpenSelectedDirectRelationParticipantAsync() => GuardAsync(async () =>
     {
         var participant = SelectedDirectRelationParticipant
-            ?? throw new InvalidOperationException("select a direct-relation participant first.");
+            ?? throw new InvalidOperationException("select a number in the connection first.");
         await OpenIntegerCoreAsync(participant.Integer.ToString(), recordVisit: true);
     });
 
@@ -518,7 +518,7 @@ public sealed partial class MainWindowViewModel : ObservableObject
     private Task HoldActiveAsync() => GuardAsync(() =>
     {
         Hold(CurrentReference());
-        StatusMessage = $"held {ActiveObjectSubtitle} {ActiveObjectTitle}; no research state changed.";
+        StatusMessage = $"held {ActiveObjectTitle} for this session. no research data changed.";
         return Task.CompletedTask;
     });
 
@@ -544,7 +544,7 @@ public sealed partial class MainWindowViewModel : ObservableObject
     {
         var id = await _research.CreateDirectRelationDraftAsync(BuildDirectRelationInput());
         await OpenDirectRelationCoreAsync(DirectRelationSlug, recordVisit: true);
-        StatusMessage = $"direct-relation draft {id} created; it remains private and inference-silent.";
+        StatusMessage = $"connection draft {id} created. it is private and does not imply other connections.";
     });
 
     [RelayCommand]
@@ -552,7 +552,7 @@ public sealed partial class MainWindowViewModel : ObservableObject
     {
         var relation = RequireActiveDirectRelation();
         LoadDirectRelationBench(relation);
-        StatusMessage = "active direct-relation revision loaded into its contextual bench.";
+        StatusMessage = "connection draft loaded for editing.";
         return Task.CompletedTask;
     });
 
@@ -562,7 +562,7 @@ public sealed partial class MainWindowViewModel : ObservableObject
         var relation = RequireActiveDirectRelationDraft();
         await _research.UpdateDirectRelationDraftAsync(relation.RevisionId, BuildDirectRelationInput());
         await OpenDirectRelationCoreAsync(relation.Slug, recordVisit: false);
-        StatusMessage = "direct-relation draft updated as one aggregate.";
+        StatusMessage = "connection draft saved.";
     });
 
     [RelayCommand]
@@ -571,7 +571,7 @@ public sealed partial class MainWindowViewModel : ObservableObject
         var relation = RequireActiveDirectRelationDraft();
         await _research.AcceptDirectRelationAsync(relation.RevisionId);
         await OpenDirectRelationCoreAsync(relation.Slug, recordVisit: false);
-        StatusMessage = "direct relation accepted and frozen; publication remains unchanged.";
+        StatusMessage = "connection accepted and locked. it is still private.";
     });
 
     [RelayCommand]
@@ -581,7 +581,7 @@ public sealed partial class MainWindowViewModel : ObservableObject
         await _research.WithdrawDirectRelationAsync(relation.RevisionId);
         Hold(new ResearchObjectRef(ResearchObjectKind.Integer, SearchText, SearchText));
         await OpenIntegerCoreAsync(SearchText, recordVisit: true);
-        StatusMessage = "direct-relation draft withdrawn; its lineage remains recorded.";
+        StatusMessage = "connection draft withdrawn. its history is still recorded.";
     });
 
     [RelayCommand]
@@ -591,7 +591,7 @@ public sealed partial class MainWindowViewModel : ObservableObject
         await _research.PrepareDirectRelationRevisionAsync(relation.RevisionId);
         await OpenDirectRelationCoreAsync(relation.Slug, recordVisit: false);
         LoadDirectRelationBench(RequireActiveDirectRelation());
-        StatusMessage = "accepted direct relation copied into an explicit superseding draft.";
+        StatusMessage = "new revision draft created. the accepted connection is unchanged.";
     });
 
     [RelayCommand]
@@ -599,7 +599,7 @@ public sealed partial class MainWindowViewModel : ObservableObject
     {
         var id = await _research.CreateConstellationDraftAsync(BuildConstellationInput());
         await OpenConstellationCoreAsync(ConstellationSlug, recordVisit: true);
-        StatusMessage = $"constellation draft {id} created; no pairwise edges were manufactured.";
+        StatusMessage = $"constellation draft {id} created. no pairwise connections were created.";
     });
 
     [RelayCommand]
@@ -607,7 +607,7 @@ public sealed partial class MainWindowViewModel : ObservableObject
     {
         var constellation = RequireActiveConstellation();
         LoadConstellationBench(constellation);
-        StatusMessage = "active constellation revision loaded into its contextual bench.";
+        StatusMessage = "constellation draft loaded for editing.";
         return Task.CompletedTask;
     });
 
@@ -617,7 +617,7 @@ public sealed partial class MainWindowViewModel : ObservableObject
         var constellation = RequireActiveConstellationDraft();
         await _research.UpdateConstellationDraftAsync(constellation.RevisionId, BuildConstellationInput());
         await OpenConstellationCoreAsync(constellation.Slug, recordVisit: false);
-        StatusMessage = "constellation draft updated as one collective account.";
+        StatusMessage = "constellation draft saved.";
     });
 
     [RelayCommand]
@@ -626,7 +626,7 @@ public sealed partial class MainWindowViewModel : ObservableObject
         var constellation = RequireActiveConstellationDraft();
         await _research.AcceptConstellationAsync(constellation.RevisionId);
         await OpenConstellationCoreAsync(constellation.Slug, recordVisit: false);
-        StatusMessage = "constellation accepted and frozen; publication remains unchanged.";
+        StatusMessage = "constellation accepted and locked. it is still private.";
     });
 
     [RelayCommand]
@@ -635,7 +635,7 @@ public sealed partial class MainWindowViewModel : ObservableObject
         var constellation = RequireActiveConstellationDraft();
         await _research.WithdrawConstellationAsync(constellation.RevisionId);
         await OpenIntegerCoreAsync(SearchText, recordVisit: true);
-        StatusMessage = "constellation draft withdrawn; its lineage remains recorded.";
+        StatusMessage = "constellation draft withdrawn. its history is still recorded.";
     });
 
     [RelayCommand]
@@ -645,7 +645,7 @@ public sealed partial class MainWindowViewModel : ObservableObject
         await _research.PrepareConstellationRevisionAsync(constellation.RevisionId);
         await OpenConstellationCoreAsync(constellation.Slug, recordVisit: false);
         LoadConstellationBench(RequireActiveConstellation());
-        StatusMessage = "accepted constellation copied into an explicit superseding draft.";
+        StatusMessage = "new revision draft created. the accepted constellation is unchanged.";
     });
 
     [RelayCommand]
@@ -660,7 +660,7 @@ public sealed partial class MainWindowViewModel : ObservableObject
             CitationLabel,
             EmptyToNull(CitationLocator));
         await OpenDirectRelationCoreAsync(relation.Slug, recordVisit: false);
-        StatusMessage = "citation attached to the exact direct-relation draft revision.";
+        StatusMessage = "source attached to this connection draft.";
     });
 
     [RelayCommand]
@@ -675,7 +675,7 @@ public sealed partial class MainWindowViewModel : ObservableObject
             CitationLabel,
             EmptyToNull(CitationLocator));
         await OpenConstellationCoreAsync(constellation.Slug, recordVisit: false);
-        StatusMessage = "citation attached to the exact constellation draft revision.";
+        StatusMessage = "source attached to this constellation draft.";
     });
 
     private async Task MoveAsync(int direction)
@@ -739,7 +739,7 @@ public sealed partial class MainWindowViewModel : ObservableObject
         }
         var staging = await _research.GetStagingSummaryAsync();
         StagingMessage = $"{staging.Claims} claims · {staging.ProfileEntries} profiles · {staging.Citations} citations staged";
-        StatusMessage = $"record {SelectedInteger} open · {Claims.Count} property states · {DirectRelations.Count} direct relations · {Constellations.Count} constellations";
+        StatusMessage = $"number {SelectedInteger} open · {Claims.Count} properties · {DirectRelations.Count} connections · {Constellations.Count} constellations";
     }
 
     private async Task OpenDirectRelationCoreAsync(string slug, bool recordVisit)
@@ -756,7 +756,7 @@ public sealed partial class MainWindowViewModel : ObservableObject
             RecordVisit(CurrentReference());
         }
 
-        StatusMessage = $"direct relation {relation.Slug} open · revision {relation.Revision} · {relation.ActiveLabel}";
+        StatusMessage = $"connection {relation.Slug} open · revision {relation.Revision} · {relation.ActiveLabel}";
     }
 
     private async Task OpenConstellationCoreAsync(string slug, bool recordVisit)
@@ -809,7 +809,7 @@ public sealed partial class MainWindowViewModel : ObservableObject
 
             _trailIndex = target;
             await OpenReferenceAsync(_trail[_trailIndex], recordVisit: false);
-            StatusMessage = $"returned through the session trail to {_trail[_trailIndex].TypeLabel} {_trail[_trailIndex].Label}; no relation was created.";
+            StatusMessage = $"returned through the visit trail to {_trail[_trailIndex].TypeLabel} {_trail[_trailIndex].Label}. no research data changed.";
         });
     }
 
@@ -898,7 +898,7 @@ public sealed partial class MainWindowViewModel : ObservableObject
         }
         catch (Exception exception)
         {
-            StatusMessage = $"halted · {exception.Message}";
+            StatusMessage = $"not completed · {exception.Message}";
         }
     }
 
@@ -907,16 +907,16 @@ public sealed partial class MainWindowViewModel : ObservableObject
     private ClaimView RequireSelectedClaim() =>
         SelectedClaim is { RevisionId: > 0 } claim
             ? claim
-            : throw new InvalidOperationException("select an evidence-bearing claim revision first.");
+            : throw new InvalidOperationException("select a property with evidence first.");
 
     private ClaimView RequireSelectedClaimDraft() =>
         SelectedClaim is { RevisionId: > 0, RevisionStatus: "draft", Origin: ClaimOrigin.Manual } claim
             ? claim
-            : throw new InvalidOperationException("select a manual claim draft first.");
+            : throw new InvalidOperationException("select a property draft first.");
 
     private ProfileEntryView RequireSelectedProfile() =>
         SelectedProfile
-            ?? throw new InvalidOperationException("select a profile revision first.");
+            ?? throw new InvalidOperationException("select a profile first.");
 
     private ProfileEntryView RequireSelectedProfileDraft() =>
         SelectedProfile is { Status: "draft" } profile
@@ -926,23 +926,23 @@ public sealed partial class MainWindowViewModel : ObservableObject
     private long ParseSourceId() =>
         long.TryParse(CitationSourceId, out var id) && id > 0
             ? id
-            : throw new InvalidOperationException("enter a source id from the source bench.");
+            : throw new InvalidOperationException("enter a source id from notes & evidence.");
 
     private long? ParseCaptureId() =>
         string.IsNullOrWhiteSpace(CitationCaptureId)
             ? null
             : long.TryParse(CitationCaptureId, out var id) && id > 0
                 ? id
-                : throw new InvalidOperationException("capture id must be a positive integer when supplied.");
+                : throw new InvalidOperationException("capture id must be a positive number when supplied.");
 
     private DirectRelationView RequireActiveDirectRelation() =>
         ActiveDirectRelation
-            ?? throw new InvalidOperationException("open a direct relation first.");
+            ?? throw new InvalidOperationException("open a connection first.");
 
     private DirectRelationView RequireActiveDirectRelationDraft() =>
         ActiveDirectRelation is { Status: AuthoredRevisionStatus.Draft } relation
             ? relation
-            : throw new InvalidOperationException("open a direct-relation draft first.");
+            : throw new InvalidOperationException("open a connection draft first.");
 
     private ConstellationView RequireActiveConstellation() =>
         ActiveConstellation
@@ -989,7 +989,7 @@ public sealed partial class MainWindowViewModel : ObservableObject
                 var fields = line.Split('|', 3, StringSplitOptions.TrimEntries);
                 if (fields.Length < 2)
                 {
-                    throw new FormatException("each constellation member line is integer | role | optional note.");
+                    throw new FormatException("use one member per line: number | part | optional note.");
                 }
 
                 return new ConstellationMember(
