@@ -232,6 +232,10 @@ substitute for that review.
   multi-object native room;
 - retired spec: `specs/006-cabinet-language-and-proportion.md` records the
   completed plain-language and active-title refinement of the private desktop;
+- draft spec: `specs/007-contextual-authoring.md` proposes replacing the
+  always-on authoring forms with one contextual composer, a bounded code-owned
+  template catalogue, typed preparation for every current property evidence
+  shape, and searchable source selection without a schema change;
 - implementation: complete locally against domain, populated disposable
   migration/restore, persistence, publication-silence, application,
   view-model, rendered native, full repository, and reconciled diff-adversary
@@ -242,10 +246,12 @@ substitute for that review.
 
 ## Next useful action
 
-scope the next calibration slice as a series of bounded tweaks. keep
-data-focused changes tied to corpus and epistemic proof, and keep presentation
-tweaks tied to rendered behavior, even when they travel in one review series.
-do not let either category silently broaden the other's authority.
+review `specs/007-contextual-authoring.md` and its generated change atlas. the
+draft keeps the current palette and larger room geometry, standardizes the
+private authoring path through code-owned templates, preserves a custom exit
+for open research language, and defers the broader relational-room attention
+redesign to a later slice. owner acceptance of the exact draft is required
+before implementation.
 
 ## Re-entry notes
 

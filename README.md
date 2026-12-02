@@ -234,6 +234,7 @@ operator path and rollback boundary.
 | `specs/004-ledger-reentry.md` | planning | implemented; owner review pending | non-mutating orientation, exact recipe identity, and durable ledger re-entry |
 | `specs/005-private-relational-foundation.md` | planning | implemented locally; owner review pending | private authored direct relations, constellations, and the multi-object native room |
 | `specs/006-cabinet-language-and-proportion.md` | planning | retired | completed private-desktop language and active-object title refinement |
+| `specs/007-contextual-authoring.md` | planning | draft | one contextual private composer, code-owned authoring templates, and typed current-property evidence preparation |
 
 when documents disagree, identify which document owns the disputed fact rather
 than applying filename precedence.
